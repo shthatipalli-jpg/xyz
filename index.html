@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+ <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260714-03-2b693f1"}');</script><script src="/_sdk/f432b76fb310b513.telemetry_sdk.js" integrity="sha512-9FJQ55EKmmqhyyik8BhrMVfm0+iYYfb8uOlRsjtkxJMEI97qOVEI4PnHohDjQAtvAep0IOEpdQ64eki0sz62ug=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 16th Birthday Surprise</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700;900&amp;family=Playfair+Display:wght@700;900&amp;display=swap" rel="stylesheet">
+  <style>
+        body { font-family: 'Alegreya', serif; }
+        .screen { display: none; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100 * min(var(--vh, 1vh), 1vh)); padding: 2rem; text-align: center; }
+        .screen.active { display: flex; }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes confettiDrop { 0%{transform:translateY(-100%) rotate(0deg);opacity:1} 100%{transform:translateY(calc(100 * min(var(--vh,1vh),1vh))) rotate(720deg);opacity:0} }
+        .float { animation: float 3s ease-in-out infinite; }
+        .fade-up { animation: fadeUp 0.8s ease forwards; }
+        .confetti-piece { position:fixed; width:10px; height:10px; top:-10px; animation: confettiDrop 3s ease-in forwards; }
+        .shake { animation: shake 0.4s ease; }
+        @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+        .letter-box { background: #fffdf7; border: 2px solid #e8d5b7; border-radius: 12px; padding: 2.5rem; max-width: 500px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+    </style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="/_sdk/0179d719c431a79e.data_sdk.js" type="text/javascript" integrity="sha512-OsRvJkI5GkC3MJQcgotQYotpzrMSX415GiKKgvYdxQEEkzD/fdchShO2FMSy0PJr/tiINMXOk5Vl2zAgg6bUiA=="></script>
+  <script src="/_sdk/9432170dbd2ae0df.resizing_sdk.js" type="text/javascript" integrity="sha512-FeT+58sb1f9ejWPWFjCbJvTT+SDwGV+ngrHUnlO7TWEOoqwOLj6p256kO3vOL7DIWl1cIgrobiof8v2bOigwPg=="></script>
+ </head>
+ <body data-template-id="__page-root" class="w-full overflow-x-hidden"><!-- Screen 1: Ask -->
+  <div id="screen-ask" class="screen active">
+   <p data-template-id="ask-text" class="canva-text text-3xl md:text-4xl font-bold mb-10 float"></p>
+   <div class="flex gap-4 items-center flex-wrap justify-center"><button id="btn-yes" data-template-id="btn-yes" class="canva-button px-6 py-3 rounded-full font-bold text-lg transition-all duration-300 shadow-lg hover:scale-105" onclick="sayYes()"></button> <button id="btn-no" data-template-id="btn-no" class="canva-button px-6 py-3 rounded-full font-bold text-lg transition-all duration-300 shadow-lg hover:scale-105" onclick="sayNo()"></button>
+   </div>
+   <p id="try-again" data-template-id="try-again-text" class="canva-text mt-6 text-xl hidden"></p>
+  </div><!-- Screen 2: Birthday -->
+  <div id="screen-birthday" class="screen">
+   <h1 data-template-id="birthday-title" class="canva-text font-black mb-4 fade-up" style="font-family:'Playfair Display',serif;font-size:3.5rem;"></h1>
+   <p data-template-id="birthday-subtitle" class="canva-text text-2xl mb-8 fade-up" style="animation-delay:0.3s;opacity:0;"></p><img data-template-id="birthday-image" class="canva-image w-64 h-64 object-cover rounded-2xl shadow-2xl mb-8 fade-up" style="animation-delay:0.5s;opacity:0;" loading="lazy"> <button data-template-id="btn-read-letter" class="canva-button px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:scale-105 transition-all fade-up" style="animation-delay:0.8s;opacity:0;" onclick="showLetter()"></button>
+  </div><!-- Screen 3: Letter -->
+  <div id="screen-letter" class="screen">
+   <div class="letter-box fade-up">
+    <h2 data-template-id="letter-heading" class="canva-text text-2xl font-bold mb-6" style="font-family:'Playfair Display',serif;"></h2>
+    <p data-template-id="letter-body" class="canva-text text-lg leading-relaxed mb-6"></p>
+    <p data-template-id="letter-closing" class="canva-text text-lg font-bold"></p>
+   </div>
+  </div>
+  <script src="/_sdk/719055fef2a85d14.editing_sdk.js" integrity="sha512-kFqrdGgIiTOsu307feB5Cy3JVP9IayftsmCIZ0csxYBGuBmJQPhyvcnmKR8F0fTW97h5s1gAvz3SumI8zJ6OxQ=="></script>
+  <script>
+        let noCount = 0;
+        const btnYes = document.getElementById('btn-yes');
+        const tryAgain = document.getElementById('try-again');
+
+        function sayNo() {
+            noCount++;
+            const scale = 1 + noCount * 0.3;
+            btnYes.style.transform = `scale(${scale})`;
+            tryAgain.classList.remove('hidden');
+            tryAgain.classList.add('shake');
+            setTimeout(() => tryAgain.classList.remove('shake'), 400);
+        }
+
+        function sayYes() {
+            document.getElementById('screen-ask').classList.remove('active');
+            document.getElementById('screen-birthday').classList.add('active');
+            spawnConfetti();
+        }
+
+        function showLetter() {
+            document.getElementById('screen-birthday').classList.remove('active');
+            document.getElementById('screen-letter').classList.add('active');
+        }
+
+        function spawnConfetti() {
+            const colors = ['#ff6b6b','#feca57','#48dbfb','#ff9ff3','#54a0ff','#5f27cd','#01a3a4'];
+            for (let i = 0; i < 60; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti-piece';
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.background = colors[Math.floor(Math.random() * colors.length)];
+                el.style.animationDelay = Math.random() * 2 + 's';
+                el.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 5000);
+            }
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a1adb391a01147e7',t:'MTc4NDAwMjQ3Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
